@@ -1,5 +1,11 @@
 = Changelog
 
+== 2026-12-05
+
+=== FreeCLI rename
+
+* Renamed for FreeCLI: OpenShellOrg is now FreeCLI (freecli.org) and open-shell is now Plus Shell (`plush`); links point to github.com/FreeCLI and docs.freecli.org.
+
 == 2026-11-15
 
 === README contents list
