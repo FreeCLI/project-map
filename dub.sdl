@@ -1,6 +1,6 @@
 name "project-map"
 description "Detect technology stacks in a directory tree and classify files by role"
-authors "OpenShellOrg"
+authors "FreeCLI"
 license "MIT"
 # Version comes from git tags (vX.Y.Z). Do not set "version" here —
 # code.dlang.org rejects tags when the recipe version field disagrees.

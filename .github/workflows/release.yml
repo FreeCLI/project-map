@@ -52,7 +52,7 @@ jobs:
             Until registered on code.dlang.org, use a git/path dependency:
 
             ```json
-            "project-map": { "repository": "git+https://github.com/openshellorg/project-map.git", "version": "${{ steps.ver.outputs.tag }}" }
+            "project-map": { "repository": "git+https://github.com/FreeCLI/project-map.git", "version": "${{ steps.ver.outputs.tag }}" }
             ```
 
-            Docs: https://openshellorg.github.io/docs/project-map/
+            Docs: https://docs.freecli.org/project-map/
