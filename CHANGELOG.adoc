@@ -1,5 +1,11 @@
 = Changelog
 
+== 2026-12-06
+
+=== Certification letter colors
+
+* The typographic {FreeCLI} TTY letter colors are locked (on-dark set in the docs brand palette). adge.d still emits the pre-rename {OSO} string until that helper is switched.
+
 == 2026-12-05
 
 === FreeCLI rename
