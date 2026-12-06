@@ -1,2 +1,2 @@
 * xref:index.adoc[Overview]
-* xref:opensh-dns.adoc[opensh.org DNS]
+* xref:freecli-dns.adoc[freecli.org DNS]

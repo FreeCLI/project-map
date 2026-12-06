@@ -21,10 +21,10 @@ Set `PROJECT_MAP_PROFILES` to override discovery.
 TTY first line:
 
 ----
-{OSO} Certified - opensh.org
+{FreeCLI} Certified - freecli.org
 ----
 
-Truecolor recipe lives in `project_map.badge`. Domain `opensh.org` is owned; wire DNS to the docs host when ready.
+Truecolor recipe lives in `project_map.badge`. Domain `freecli.org` is owned; wire DNS to the docs host when ready.
 
 == Discoverability
 

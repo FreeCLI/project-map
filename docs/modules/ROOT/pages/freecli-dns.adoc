@@ -1,0 +1,13 @@
+= freecli.org DNS
+
+`freecli.org` is registered for FreeCLI.
+
+== Target
+
+Point the apex (and `www` if used) at the org docs/site host so `{FreeCLI} Certified - freecli.org` resolves.
+
+Until DNS is fully wired, some tooling may still print the legacy certification string; update `project_map.badge` when the domain cutover ships.
+
+== Not for cert URL
+
+Do not use `*.devcentr.org` in the certification mark.
