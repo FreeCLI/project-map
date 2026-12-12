@@ -51,7 +51,7 @@ int main(string[] args)
     }
     catch (Exception ex)
     {
-        stderr.writeln(osoCertLine(false));
+        stderr.writeln(certLine(false));
         stderr.writeln("lsgrouped: " ~ ex.msg);
         return 2;
     }
@@ -82,7 +82,7 @@ int main(string[] args)
         }
 
         bool color = wantColor();
-        writeln(osoCertLine(color));
+        writeln(certLine(color));
         if (!noHint)
             writeln(lsgroupedHintPlain);
         writeln();
@@ -113,7 +113,7 @@ int main(string[] args)
     }
     catch (Exception ex)
     {
-        stderr.writeln(osoCertLine(false));
+        stderr.writeln(certLine(false));
         stderr.writeln("lsgrouped: " ~ ex.msg);
         return 1;
     }
@@ -148,7 +148,7 @@ int handleSet(string setAlias, string unsetAlias, string shellKind, string rcPat
 
 void printHelp()
 {
-    writeln(osoCertLine(false));
+    writeln(certLine(false));
     writeln();
     writeln("lsgrouped — list directory entries grouped by project role");
     writeln();
