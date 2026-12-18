@@ -6,5 +6,5 @@
 
 * Extracted DevCentr project recognizer into `openshellorg/project-map`
 * Added file-role taxonomy and `lsgrouped` CLI
-* Certification mark: `{OSO} Certified - opensh.org` (truecolor helper)
+* Certification mark: `\{OSO\} Certified - opensh.org` (truecolor helper)
 * DevCentr relinked via Dub path dependency

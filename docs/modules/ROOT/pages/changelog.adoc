@@ -6,13 +6,13 @@
 
 === OSO names become SOS
 
-* The certification badge prints `{FreeCLI} Certified - freecli.org` in the FreeCLI letter colors instead of `{OSO} Certified - opensh.org`. `certPlain`, `certColored` and `certLine` replace the `osoCert*` names, which stay as deprecated aliases. `SOS_FORCE_COLOR` replaces `OSO_FORCE_COLOR`; the old name is still read for one release.
+* The certification badge prints `\{FreeCLI\} Certified - freecli.org` in the FreeCLI letter colors instead of `\{OSO\} Certified - opensh.org`. `certPlain`, `certColored` and `certLine` replace the `osoCert*` names, which stay as deprecated aliases. `SOS_FORCE_COLOR` replaces `OSO_FORCE_COLOR`; the old name is still read for one release.
 
 == 2026-12-06
 
 === Certification letter colors
 
-* The typographic {FreeCLI} TTY letter colors are locked (on-dark set in the docs brand palette). `badge.d` still emits the pre-rename {OSO} string until that helper is switched.
+* The typographic \{FreeCLI\} TTY letter colors are locked (on-dark set in the docs brand palette). `badge.d` still emits the pre-rename \{OSO\} string until that helper is switched.
 
 == 2026-12-05
 
