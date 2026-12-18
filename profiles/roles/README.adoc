@@ -1,6 +1,6 @@
 = Role profiles
 
-Each `.sdl` file describes one **file role** used by `lsgrouped` grouping.
+Each `.kdl` file describes one **file role** used by `lsgrouped` grouping.
 
 Fields:
 

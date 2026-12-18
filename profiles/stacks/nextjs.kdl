@@ -1,0 +1,11 @@
+name Next.js
+parent Node.js
+description "React meta-framework for full-stack web apps."
+anyOfFiles "**/package.json" "**/next.config.*"
+keywords "next/"
+manifests {
+    manifest format=json pathPattern="**/package.json" {
+        required next
+        dependencyFields dependencies devDependencies
+    }
+}

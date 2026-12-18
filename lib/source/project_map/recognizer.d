@@ -15,7 +15,7 @@ import std.string : indexOf, splitLines, strip, toLower;
 import std.typecons : Nullable, nullable;
 
 import json5;
-import sdlang;
+import kdl;
 
 import project_map.path_util;
 import project_map.types;
@@ -44,7 +44,7 @@ class ProjectRecognizer
             if (entry.isDir)
                 continue;
             auto ext = extension(entry.name).toLower();
-            if (ext != ".json" && ext != ".json5" && ext != ".sdl")
+            if (ext != ".json" && ext != ".json5" && ext != ".kdl")
                 continue;
             profileFiles ~= entry.name;
         }
@@ -56,8 +56,8 @@ class ProjectRecognizer
         {
             auto content = readText(profilePath);
             auto ext = extension(profilePath).toLower();
-            if (ext == ".sdl")
-                allRules ~= parseRuleContainerFromSdl(content, profilePath);
+            if (ext == ".kdl")
+                allRules ~= parseRuleContainerFromKdl(content, profilePath);
             else
                 allRules ~= parseRuleContainer(parseJSON5(content), profilePath);
         }
@@ -165,40 +165,47 @@ class ProjectRecognizer
         return rule;
     }
 
-    private static RecognitionRule[] parseRuleContainerFromSdl(const string content, const string sourceLabel)
+    private static RecognitionRule[] parseRuleContainerFromKdl(const string content, const string sourceLabel)
     {
-        Tag root = parseSource(content, sourceLabel);
-        auto rulesTag = root.getTag("rules");
-        if (rulesTag !is null)
+        auto doc = parseKdl(content);
+        if (auto rulesNode = doc.node("rules"))
         {
             RecognitionRule[] parsed;
-            foreach (tag; rulesTag.all.tags)
-                parsed ~= parseRuleFromSdlRoot(tag, sourceLabel);
-            enforce(!parsed.empty, "Empty SDL rules in " ~ sourceLabel);
+            foreach (ref child; rulesNode.children)
+                parsed ~= parseRuleFromKdlNodes(child.children, sourceLabel);
+            enforce(!parsed.empty, "Empty KDL rules in " ~ sourceLabel);
             return parsed;
         }
-        return [parseRuleFromSdlRoot(root, sourceLabel)];
+        return [parseRuleFromKdlNodes(doc.nodes, sourceLabel)];
     }
 
-    private static RecognitionRule parseRuleFromSdlRoot(Tag root, const string sourceLabel)
+    private static const(KdlNode)* findKdlNode(const KdlNode[] nodes, string name)
+    {
+        foreach (ref n; nodes)
+            if (n.name == name)
+                return &n;
+        return null;
+    }
+
+    private static RecognitionRule parseRuleFromKdlNodes(const KdlNode[] nodes, const string sourceLabel)
     {
         RecognitionRule rule;
-        auto nameTag = root.expectTag("name");
-        enforce(!nameTag.values.empty, "SDL `name` required in " ~ sourceLabel);
-        rule.name = nameTag.values[0].get!string;
-        if (auto t = root.getTag("description"))
-            if (!t.values.empty)
-                rule.description = t.values[0].get!string;
-        if (auto t = root.getTag("parent"))
-            if (!t.values.empty)
-                rule.parent = t.values[0].get!string;
+        auto nameNode = findKdlNode(nodes, "name");
+        enforce(nameNode !is null && !nameNode.arguments.empty, "KDL `name` required in " ~ sourceLabel);
+        rule.name = nameNode.arguments[0].asString;
+        if (auto t = findKdlNode(nodes, "description"))
+            if (!t.arguments.empty)
+                rule.description = t.arguments[0].asString;
+        if (auto t = findKdlNode(nodes, "parent"))
+            if (!t.arguments.empty)
+                rule.parent = t.arguments[0].asString;
         foreach (key; ["allOfFiles", "anyOfFiles", "excludedFiles", "keywords"])
         {
-            if (auto t = root.getTag(key))
+            if (auto t = findKdlNode(nodes, key))
             {
                 string[] arr;
-                foreach (v; t.values)
-                    arr ~= v.get!string;
+                foreach (ref v; t.arguments)
+                    arr ~= v.asString;
                 final switch (key)
                 {
                     case "allOfFiles": rule.allOfFiles = arr; break;
@@ -208,26 +215,30 @@ class ProjectRecognizer
                 }
             }
         }
-        if (auto manifestsTag = root.getTag("manifests"))
-            foreach (child; manifestsTag.all.tags)
-                rule.manifests ~= parseManifestFromSdlTag(child, sourceLabel ~ " -> " ~ rule.name);
+        if (auto manifestsNode = findKdlNode(nodes, "manifests"))
+            foreach (ref child; manifestsNode.children)
+                rule.manifests ~= parseManifestFromKdlNode(child, sourceLabel ~ " -> " ~ rule.name);
         return rule;
     }
 
-    private static ManifestRule parseManifestFromSdlTag(Tag tag, const string sourceLabel)
+    private static ManifestRule parseManifestFromKdlNode(const KdlNode node, const string sourceLabel)
     {
         ManifestRule rule;
-        rule.pathPattern = tag.getAttribute!string("pathPattern", "");
-        if (rule.pathPattern.empty && !tag.values.empty)
-            rule.pathPattern = tag.values[0].get!string;
+        if (auto pp = node.property("pathPattern"))
+            rule.pathPattern = pp.value.asString;
+        if (rule.pathPattern.empty && !node.arguments.empty)
+            rule.pathPattern = node.arguments[0].asString;
         enforce(!rule.pathPattern.empty, "manifest pathPattern required in " ~ sourceLabel);
-        rule.format = tag.getAttribute!string("format", "text");
-        if (auto t = tag.getTag("required"))
-            foreach (v; t.values) rule.required ~= v.get!string;
-        if (auto t = tag.getTag("anyOf"))
-            foreach (v; t.values) rule.anyOf ~= v.get!string;
-        if (auto t = tag.getTag("dependencyFields"))
-            foreach (v; t.values) rule.dependencyFields ~= v.get!string;
+        if (auto fmt = node.property("format"))
+            rule.format = fmt.value.asString;
+        else
+            rule.format = "text";
+        if (auto t = node.child("required"))
+            foreach (ref v; t.arguments) rule.required ~= v.asString;
+        if (auto t = node.child("anyOf"))
+            foreach (ref v; t.arguments) rule.anyOf ~= v.asString;
+        if (auto t = node.child("dependencyFields"))
+            foreach (ref v; t.arguments) rule.dependencyFields ~= v.asString;
         return rule;
     }
 

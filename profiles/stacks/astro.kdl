@@ -1,0 +1,10 @@
+name Astro
+parent Node.js
+description "Content-focused web framework with islands architecture."
+anyOfFiles "**/astro.config.*" "**/package.json"
+manifests {
+    manifest format=json pathPattern="**/package.json" {
+        required astro
+        dependencyFields dependencies devDependencies
+    }
+}

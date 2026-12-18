@@ -9,7 +9,7 @@ import std.path : buildPath, extension;
 import std.string : toLower;
 import std.typecons : Nullable, nullable;
 
-import sdlang;
+import kdl;
 
 import project_map.path_util;
 import project_map.types;
@@ -36,16 +36,16 @@ class RoleClassifier
         {
             if (entry.isDir)
                 continue;
-            if (extension(entry.name).toLower() != ".sdl")
+            if (extension(entry.name).toLower() != ".kdl")
                 continue;
             profileFiles ~= entry.name;
         }
-        enforce(!profileFiles.empty, "No role SDL profiles in: " ~ profilesDir);
+        enforce(!profileFiles.empty, "No role KDL profiles in: " ~ profilesDir);
         sort(profileFiles);
 
         RoleRule[] allRules;
         foreach (path; profileFiles)
-            allRules ~= parseRoleFromSdl(readText(path), path);
+            allRules ~= parseRoleFromKdl(readText(path), path);
         return new RoleClassifier(allRules);
     }
 
@@ -134,42 +134,40 @@ class RoleClassifier
     }
 }
 
-private RoleRule parseRoleFromSdl(string content, string sourceLabel)
+private RoleRule parseRoleFromKdl(string content, string sourceLabel)
 {
-    Tag root = parseSource(content, sourceLabel);
+    auto doc = parseKdl(content);
     RoleRule rule;
-    auto nameTag = root.expectTag("name");
-    enforce(!nameTag.values.empty, "role `name` required in " ~ sourceLabel);
-    rule.name = nameTag.values[0].get!string;
-    if (auto t = root.getTag("rolePath"))
-        if (!t.values.empty)
-            rule.rolePath = t.values[0].get!string;
-    if (auto t = root.getTag("eli5Label"))
-        if (!t.values.empty)
-            rule.eli5Label = t.values[0].get!string;
-    if (auto t = root.getTag("iconId"))
-        if (!t.values.empty)
-            rule.iconId = t.values[0].get!string;
-    if (auto t = root.getTag("order"))
+    auto nameNode = doc.node("name");
+    enforce(nameNode !is null && !nameNode.arguments.empty, "role `name` required in " ~ sourceLabel);
+    rule.name = nameNode.arguments[0].asString;
+    if (auto t = doc.node("rolePath"))
+        if (!t.arguments.empty)
+            rule.rolePath = t.arguments[0].asString;
+    if (auto t = doc.node("eli5Label"))
+        if (!t.arguments.empty)
+            rule.eli5Label = t.arguments[0].asString;
+    if (auto t = doc.node("iconId"))
+        if (!t.arguments.empty)
+            rule.iconId = t.arguments[0].asString;
+    if (auto t = doc.node("order"))
     {
-        if (!t.values.empty)
+        if (!t.arguments.empty)
         {
-            auto v = t.values[0];
-            if (v.convertsTo!int)
-                rule.order = v.get!int;
-            else if (v.convertsTo!long)
-                rule.order = cast(int) v.get!long;
+            auto v = t.arguments[0];
+            if (v.kind == KdlValueKind.int_ || v.kind == KdlValueKind.float_)
+                rule.order = cast(int) v.asInt;
             else
-                rule.order = to!int(v.get!string);
+                rule.order = to!int(v.asString);
         }
     }
     foreach (key; ["allOfFiles", "anyOfFiles", "excludedFiles"])
     {
-        if (auto t = root.getTag(key))
+        if (auto t = doc.node(key))
         {
             string[] arr;
-            foreach (v; t.values)
-                arr ~= v.get!string;
+            foreach (v; t.arguments)
+                arr ~= v.asString;
             final switch (key)
             {
                 case "allOfFiles": rule.allOfFiles = arr; break;

@@ -8,7 +8,7 @@
 		"project-map": {
 			"path": "../.."
 		},
-		"sdlang-d": "0.10.6",
+		"kdl": "0.2.0",
 		"taggedalgebraic": "0.11.24",
 		"unit-threaded": "0.7.55"
 	}

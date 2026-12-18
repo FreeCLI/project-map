@@ -1,0 +1,11 @@
+name Vite
+parent Node.js
+description "Dev server and bundler for modern front-end apps; config in vite.config.*"
+anyOfFiles "**/vite.config.*" "**/vite.config.ts" "**/vite.config.js" "**/vite.config.mjs"
+keywords "from \"vite\"" defineConfig
+manifests {
+    manifest format=json pathPattern="**/package.json" {
+        required vite
+        dependencyFields dependencies devDependencies
+    }
+}
