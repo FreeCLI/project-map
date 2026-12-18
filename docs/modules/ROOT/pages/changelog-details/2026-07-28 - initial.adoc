@@ -1,4 +1,8 @@
-= 2026-07-28 - Initial project-map and lsgrouped
+= 2026-07-28
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== Initial project-map and lsgrouped
 
 * Extracted DevCentr project recognizer into `openshellorg/project-map`
 * Added file-role taxonomy and `lsgrouped` CLI

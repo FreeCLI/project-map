@@ -1,4 +1,8 @@
-== DUB registry refresh on tag create/delete (2026-08-13)
+= 2026-08-13
+:hide-page:
+:navtree-parent: changelog.adoc
+
+== DUB registry refresh on tag create/delete
 
 code.dlang.org's GitHub webhook endpoint only queues an update on `create` (new tags). Deleting a tag did not refresh the package, so ingest errors for `v0.1.0` / `v0.1.1` stayed on the owner page.
 
