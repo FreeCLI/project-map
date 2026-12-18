@@ -8,7 +8,7 @@
 		"project-map": {
 			"path": "../.."
 		},
-		"kdl": "0.2.0",
+		"kdl": "0.2.1",
 		"taggedalgebraic": "0.11.24",
 		"unit-threaded": "0.7.55"
 	}
